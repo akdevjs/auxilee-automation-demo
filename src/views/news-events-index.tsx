@@ -5,15 +5,16 @@ import Image from "next/image";
 import { useState } from "react";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 
-import { newsEvents, newsEventHref, formatEventDate } from "@/lib/news-events";
-const categories = ["All", ...new Set(newsEvents.flatMap((event) => event.categories))];
+import { type NewsEvent, newsEventHref, formatEventDate } from "@/lib/news-events";
 
-export default function NewsEventsIndex() {
+
+export default function NewsEventsIndex({ events }: { events: readonly NewsEvent[] }) {
+  const categories = ["All", ...new Set(events.flatMap((event) => event.categories))];
   const [category, setCategory] = useState<string>("All");
   const visibleEvents =
     category === "All"
-      ? newsEvents
-      : newsEvents.filter((event) => event.categories.includes(category));
+      ? events
+      : events.filter((event) => event.categories.includes(category));
 
   return (
     <section className="px-5 pb-24 md:px-10 md:pb-32 lg:px-16">
@@ -41,6 +42,7 @@ export default function NewsEventsIndex() {
           ))}
         </div>
 
+        {visibleEvents.length === 0 && <p className="mt-12 text-muted-foreground">No event summaries are available in this category yet.</p>}
         <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {visibleEvents.map((event) => (
             <article
@@ -96,10 +98,10 @@ export default function NewsEventsIndex() {
                     <CalendarDays aria-hidden="true" className="size-4 text-action" />
                     <time dateTime={event.date}>{formatEventDate(event.date)}</time>
                   </p>
-                  <p className="flex items-center gap-2">
+                  {event.location && <p className="flex items-center gap-2">
                     <MapPin aria-hidden="true" className="size-4 text-action" />
                     {event.location}
-                  </p>
+                  </p>}
                 </div>
                 <Link
                   href={newsEventHref(event)}

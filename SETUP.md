@@ -11,7 +11,7 @@ Use only the new personal/demo CRM organization.
 7. When deploying a separate Vercel project, copy the ZOHO_* values into its environment variables and set NEXT_PUBLIC_SITE_URL to its demo URL. Redeploy after environment changes. Do not deploy with production credentials.
 
 ## Needed now
-Zoho demo account and OAuth credentials only. No Resend/email API, Blob token or Postgres database is needed for this phase. The website does not send emails.
+The personal Zoho credentials remain required. The event pages now also require the demo DATABASE_URL and BLOB_READ_WRITE_TOKEN; follow STORAGE.md. The website does not send emails.
 
 ## Needed for the later publishing automation
 A demo Vercel Blob store, a demo Postgres database (e.g. Neon), a CRM Event Summaries module with a PDF, title, description and publish status, appropriate record/file-read and status-update scopes, and a shared webhook credential. Configure those only when that phase is built; a redeploy per content publication will not be required.

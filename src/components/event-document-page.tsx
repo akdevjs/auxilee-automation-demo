@@ -6,6 +6,7 @@ import { EventPdfViewer } from "@/components/event-pdf-viewer";
 interface EventDocumentPageProps {
   title: string;
   pdfUrl: string;
+  downloadUrl: string;
   downloadFilename: string;
   eyebrow: string;
   description: string;
@@ -14,6 +15,7 @@ interface EventDocumentPageProps {
 export function EventDocumentPage({
   title,
   pdfUrl,
+  downloadUrl,
   downloadFilename,
   eyebrow,
   description,
@@ -33,7 +35,7 @@ export function EventDocumentPage({
           </a>
           <a
             className="inline-flex min-h-10 items-center justify-center bg-[#173b73] px-2.5 text-xs font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8eadd9] sm:min-h-[42px] sm:px-4 sm:text-sm"
-            href={pdfUrl}
+            href={downloadUrl}
             download={downloadFilename}
           >
             Download PDF
@@ -64,7 +66,7 @@ export function EventDocumentPage({
               </Link>
             </p>
           </div>
-          <EventPdfViewer pdfUrl={pdfUrl} title={title} downloadFilename={downloadFilename} />
+          <EventPdfViewer pdfUrl={pdfUrl} downloadUrl={downloadUrl} title={title} downloadFilename={downloadFilename} />
         </div>
       </article>
       <NewsletterSignup source="event-summary" />

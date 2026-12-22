@@ -5,6 +5,7 @@ import { Component, type ErrorInfo, type ReactNode } from "react";
 
 interface EventPdfRendererProps {
   pdfUrl: string;
+  downloadUrl: string;
   title: string;
   downloadFilename: string;
 }
@@ -46,7 +47,7 @@ class RendererErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryS
   }
 }
 
-export function EventPdfViewer({ pdfUrl, title, downloadFilename }: EventPdfRendererProps) {
+export function EventPdfViewer({ pdfUrl, downloadUrl, title, downloadFilename }: EventPdfRendererProps) {
   return (
     <RendererErrorBoundary
       fallback={
@@ -63,7 +64,7 @@ export function EventPdfViewer({ pdfUrl, title, downloadFilename }: EventPdfRend
             </a>
             <a
               className="text-[#173b73] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8eadd9]"
-              href={pdfUrl}
+              href={downloadUrl}
               download={downloadFilename}
             >
               Download PDF
@@ -72,7 +73,7 @@ export function EventPdfViewer({ pdfUrl, title, downloadFilename }: EventPdfRend
         </div>
       }
     >
-      <EventPdfRenderer pdfUrl={pdfUrl} title={title} downloadFilename={downloadFilename} />
+      <EventPdfRenderer pdfUrl={pdfUrl} downloadUrl={downloadUrl} title={title} downloadFilename={downloadFilename} />
     </RendererErrorBoundary>
   );
 }

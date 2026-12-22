@@ -13,11 +13,12 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 
 interface EventPdfRendererProps {
   pdfUrl: string;
+  downloadUrl: string;
   title: string;
   downloadFilename: string;
 }
 
-export function EventPdfRenderer({ pdfUrl, title, downloadFilename }: EventPdfRendererProps) {
+export function EventPdfRenderer({ pdfUrl, downloadUrl, title, downloadFilename }: EventPdfRendererProps) {
   const pageContainerRef = useRef<HTMLDivElement>(null);
   const [pageWidth, setPageWidth] = useState(0);
   const [pageCount, setPageCount] = useState(0);
@@ -40,12 +41,12 @@ export function EventPdfRenderer({ pdfUrl, title, downloadFilename }: EventPdfRe
   };
 
   const handleLoadError = (error: Error) => {
-    console.error("Unable to load the Vandenberg PDF.", error);
+    console.error("Unable to load the event PDF.", error);
     setHasError(true);
   };
 
   const handleRenderError = (error: Error) => {
-    console.error("Unable to render a Vandenberg PDF page.", error);
+    console.error("Unable to render an event PDF page.", error);
     setHasError(true);
   };
 
@@ -64,7 +65,7 @@ export function EventPdfRenderer({ pdfUrl, title, downloadFilename }: EventPdfRe
           </a>
           <a
             className="text-[#173b73] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8eadd9]"
-            href={pdfUrl}
+            href={downloadUrl}
             download={downloadFilename}
           >
             Download PDF

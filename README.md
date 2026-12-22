@@ -1,14 +1,26 @@
-# Auxilee newsletter demonstration
+# Auxilee automation demonstration
 
-Isolated replica of the News & Events listing, original PDF viewer and newsletter registration. Only two main navigation pages: demo home and News & Events. Individual summary URLs remain available for reading PDFs. This project has no live chat, analytics, contact form or email delivery. Nothing is connected to Auxilee production.
+An isolated Next.js demo of Auxilee's News & Events listing, PDF reader and Zoho newsletter signup. It uses only the personal DreamXtechnology CRM and separate demo storage.
+
+- Live demo: https://auxilee-automation-demo.vercel.app
+- Repository: https://github.com/akdevjs/auxilee-automation-demo
+- Local folder: F:\\Auxilee\\test
+- Production Auxilee is not connected to this project.
 
 ## Run locally
 
-1. `npm install`
-2. Fill the ignored `.env.local` with your personal/demo Zoho credentials (see `SETUP.md`).
-3. `npm run dev` → http://localhost:3010
-4. `npm test`, `npm run lint`, `npm run build` for validation.
+1. Run `npm install`.
+2. Configure the ignored `.env.local` using `.env.example` and `SETUP.md`.
+3. Connect the demo Postgres database and Blob store, then run `npm run storage:setup` once.
+4. Run `npm run dev` and open http://localhost:3010.
+5. Validate with `npm test`, `npm run lint` and `npm run build`.
 
-The initial two PDF summaries and their presentation are copied from Auxilee. Content currently lives in `src/lib/news-events.ts` and `public/News and Events Page`. CRM-triggered publishing, Blob, Postgres and newsletter email campaigns are a later phase, not implemented in this scaffold.
+## Events and PDFs
 
-This is a separate repository with no production remote. Never copy production .env files. On deployment set NEXT_PUBLIC_SITE_URL to the demo deployment origin and configure the demo-only Zoho variables. Search indexing is disabled.
+The single `event_summaries` Postgres table stores event metadata. PDFs are stored in Vercel Blob. The event listing and individual slug pages query published rows at request time, preserving the original presentation. New published slugs do not require a deployment.
+
+`database/initial-events.json` is a one-time import source for the two existing briefings, not the website's runtime content source. The setup script preserves existing records and uploads PDFs under repeatable content-based Blob paths.
+
+See `STORAGE.md` for provisioning, migration and publishing preparation.
+
+Newsletter registration still records name, email and consent in the demo Zoho Leads module. Email campaigns and the Zoho publishing webhook are not implemented in this phase. The site remains excluded from search indexing. Never copy production credentials into this project.

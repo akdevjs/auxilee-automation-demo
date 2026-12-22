@@ -2,6 +2,7 @@ import { NewsletterSignup } from "@/components/newsletter-signup";
 import { Header } from "@/components/site";
 import { Footer, Label } from "@/components/site-content";
 import { createPageMetadata } from "@/lib/seo";
+import { getPublishedNewsEvents } from "@/lib/news-events-db";
 import NewsEventsIndex from "@/views/news-events-index";
 
 export const metadata = createPageMetadata({
@@ -11,7 +12,10 @@ export const metadata = createPageMetadata({
   path: "/news-events",
 });
 
-export default function NewsEventsPage() {
+export const dynamic = "force-dynamic";
+
+export default async function NewsEventsPage() {
+  const events = await getPublishedNewsEvents();
   return (
     <main className="bg-background text-foreground">
       <Header />
@@ -27,7 +31,7 @@ export default function NewsEventsPage() {
           </p>
         </div>
       </section>
-      <NewsEventsIndex />
+      <NewsEventsIndex events={events} />
       <NewsletterSignup source="news-events" />
       <Footer />
     </main>
