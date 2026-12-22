@@ -75,7 +75,7 @@ export function NewsletterSignup({ source }: { source: "home" | "news-events" | 
               <p className="mt-3 leading-7 text-white/80">
                 {status === "already"
                   ? "This email address is already subscribed in the demo CRM."
-                  : "Your name and email have been saved in the demo Zoho CRM. No email has been sent."}
+                  : "Your subscription has been saved in the demo CRM."}
               </p>
             </div>
           ) : (
@@ -135,8 +135,7 @@ export function NewsletterSignup({ source }: { source: "home" | "news-events" | 
                 <span>I’d like to receive Auxilee news, event summaries and updates by email.</span>
               </label>
               <p className="mt-3 text-sm leading-6 text-white/60">
-                Demonstration only. This version records consent in the demo CRM and does not send
-                emails.
+                This is a demonstration. You can unsubscribe from any briefing email.
               </p>
               {error && (
                 <p role="alert" className="mt-4 text-sm leading-6 text-amber-200">

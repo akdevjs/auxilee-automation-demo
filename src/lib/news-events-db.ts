@@ -34,7 +34,9 @@ function toEvent(row: Record<string, unknown>): NewsEvent {
 export const getPublishedNewsEvents = cache(async (): Promise<NewsEvent[]> => {
   const sql = database();
   const rows = await sql`
-    SELECT *, to_char(event_date, 'YYYY-MM-DD') AS event_date
+    SELECT slug, title, description, to_char(event_date, 'YYYY-MM-DD') AS event_date,
+      location, categories, image, image_alt, card_title, card_subtitle, eyebrow,
+      document_description, pdf_url, download_url, download_filename
     FROM event_summaries
     WHERE publication_status = 'published'
     ORDER BY event_summaries.event_date DESC, created_at DESC, slug ASC
@@ -46,7 +48,9 @@ export const getPublishedNewsEvent = cache(async (slug: string): Promise<NewsEve
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 160) return undefined;
   const sql = database();
   const rows = await sql`
-    SELECT *, to_char(event_date, 'YYYY-MM-DD') AS event_date
+    SELECT slug, title, description, to_char(event_date, 'YYYY-MM-DD') AS event_date,
+      location, categories, image, image_alt, card_title, card_subtitle, eyebrow,
+      document_description, pdf_url, download_url, download_filename
     FROM event_summaries
     WHERE slug = ${slug} AND publication_status = 'published'
     LIMIT 1

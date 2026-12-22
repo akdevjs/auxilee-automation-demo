@@ -71,9 +71,9 @@ export default function NewsEventsIndex({ events }: { events: readonly NewsEvent
                     Industry briefing
                   </span>
                 </div>
-                <div className="relative">
-                  <p className="font-display text-3xl leading-tight">{event.cardTitle}</p>
-                  <p className="mt-2 text-sm text-primary-foreground/70">{event.cardSubtitle}</p>
+                <div className="relative pr-12">
+                  <p className="line-clamp-2 font-display text-3xl leading-tight">{event.cardTitle}</p>
+                  <p className="mt-2 line-clamp-2 text-sm text-primary-foreground/70">{event.cardSubtitle}</p>
                 </div>
                 <span className="absolute bottom-6 right-6 z-10 inline-flex size-10 items-center justify-center rounded-full border border-primary-foreground/25 transition-transform group-hover:translate-x-1">
                   <ArrowRight aria-hidden="true" className="size-4" />

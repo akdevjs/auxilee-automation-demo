@@ -45,6 +45,7 @@ async function setup(org = "952439464") {
   const api = load("src/lib/zoho-event-publisher.ts", {
     "@neondatabase/serverless": { neon: () => sql },
     "./zoho": { getAccessToken: async () => "demo-access" },
+    "./event-image-storage": { MAX_EVENT_BANNER_BYTES: 5 * 1024 * 1024, uploadEventBanner: async () => ({url:"https://demo.public.blob.vercel-storage.com/banner.webp"}) },
     "./event-pdf-storage": {
       MAX_EVENT_PDF_BYTES: 10 * 1024 * 1024,
       uploadEventPdf: async (slug, bytes) => {

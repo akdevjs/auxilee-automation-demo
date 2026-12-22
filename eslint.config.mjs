@@ -25,5 +25,5 @@ export default defineConfig([
       "react-hooks/purity": "off",
     },
   },
-  globalIgnores([".next/**", ".output/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", ".output/**", "next-env.d.ts", "src/app/.well-known/workflow/**"]),
 ]);

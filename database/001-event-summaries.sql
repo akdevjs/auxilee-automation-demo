@@ -26,3 +26,6 @@ CREATE TABLE IF NOT EXISTS event_summaries (
 CREATE INDEX IF NOT EXISTS event_summaries_published_date_idx
   ON event_summaries (event_date DESC, created_at DESC)
   WHERE publication_status = 'published';
+
+-- Persistent delivery state for each event, without another application table.
+ALTER TABLE event_summaries ADD COLUMN IF NOT EXISTS newsletter_campaign jsonb;

@@ -1,4 +1,7 @@
 import { FatalError } from "workflow";
+import { start } from "workflow/api";
+import { HookConflictError } from "workflow/errors";
+import { newsletterCampaign } from "./newsletter-campaign";
 import type { PreparedSummary } from "@/lib/zoho-event-publisher";
 
 async function prepare(recordId: string) {
@@ -37,13 +40,30 @@ async function fail(recordId: string) {
   const api = await import("@/lib/zoho-event-publisher");
   await api.failSummary(recordId);
 }
+async function queueNewsletter(recordId:string,resumeOnly:boolean) {
+  "use step";
+  const api=await import("@/lib/newsletter-campaign");
+  if (!await api.shouldQueueCampaign(recordId,resumeOnly)) return;
+  try {
+    const run=await start(newsletterCampaign,[recordId],{hook:{token:"briefing:"+recordId}});
+    console.info("[newsletter] queued",{recordId,runId:run.runId});
+    return run.runId;
+  } catch(error) {
+    if (HookConflictError.is(error)) return error.conflictingRunId;
+    throw error;
+  }
+}
 export async function publishSummaryWorkflow(recordId: string) {
   "use workflow";
   try {
     const summary = await prepare(recordId);
-    if (summary.kind === "skip") return summary;
+    if (summary.kind === "skip") {
+      if (summary.reason === "already-published") await queueNewsletter(recordId,true);
+      return summary;
+    }
     const result = await publish(summary);
     await finish(recordId, result.url);
+    await queueNewsletter(recordId,false);
     console.info("[publish] complete", { recordId });
     return { kind: "published", ...result };
   } catch (error) {

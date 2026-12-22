@@ -1,6 +1,6 @@
 # Demo Zoho PDF publisher
 
-Only DreamXtechnology (ZGID 952439464) and the isolated auxilee-automation-demo website are supported. The publisher checks the organization before reading or changing Event Summaries. No campaign emails are sent by this feature.
+Only DreamXtechnology (ZGID 952439464) and the isolated auxilee-automation-demo website are supported. The publisher checks the organization before reading or changing Event Summaries. After publication, the configured demo newsletter Workflow sends the briefing automatically. See EMAIL-AUTOMATION.md.
 
 ## What is implemented
 
@@ -44,4 +44,4 @@ The secret is generated locally in ignored .env.local and .vercel/publish-secret
 9. Repeating the webhook must not create another page. Changing title/PDF and returning to Ready to Publish updates the same page.
 10. Test a missing/invalid PDF; correct it and return to Ready to Publish to retry.
 
-Do not activate the workflow before the developer confirms these prerequisites. No email delivery or subscriber campaign is implied by a published page.
+Do not activate the workflow before the developer confirms these prerequisites. Campaigns run only when NEWSLETTER_SENDING_ENABLED=true and demo sender credentials are configured.
