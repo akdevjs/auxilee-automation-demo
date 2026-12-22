@@ -1,0 +1,1 @@
+This is an isolated Auxilee demonstration. Never copy production credentials or customer records. No email delivery is implemented. Keep newsletter signups in the configured demo Zoho organization. Preserve the replicated News & Events presentation.
