@@ -37,7 +37,7 @@ export const getPublishedNewsEvents = cache(async (): Promise<NewsEvent[]> => {
     SELECT *, to_char(event_date, 'YYYY-MM-DD') AS event_date
     FROM event_summaries
     WHERE publication_status = 'published'
-    ORDER BY event_date DESC, created_at DESC, slug ASC
+    ORDER BY event_summaries.event_date DESC, created_at DESC, slug ASC
   `;
   return rows.map(toEvent);
 });
