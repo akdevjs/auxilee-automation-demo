@@ -40,3 +40,4 @@ out/
 *.tsbuildinfo
 /tmp/pdfs/
 /.swc
+.vercel/
