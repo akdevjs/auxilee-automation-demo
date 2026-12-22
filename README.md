@@ -23,4 +23,4 @@ The single `event_summaries` Postgres table stores event metadata. PDFs are stor
 
 See `STORAGE.md` for provisioning, migration and publishing preparation.
 
-Newsletter registration still records name, email and consent in the demo Zoho Leads module. Email campaigns and the Zoho publishing webhook are not implemented in this phase. The site remains excluded from search indexing. Never copy production credentials into this project.
+Newsletter registration still records name, email and consent in the demo Zoho Leads module. The authenticated Zoho publishing webhook and durable publishing Workflow are implemented; activation requires the expanded demo OAuth token and private webhook secret. Email campaigns are not implemented. See PUBLISHING.md. The site remains excluded from search indexing. Never copy production credentials into this project.

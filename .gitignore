@@ -39,3 +39,4 @@ dist-ssr
 out/
 *.tsbuildinfo
 /tmp/pdfs/
+/.swc

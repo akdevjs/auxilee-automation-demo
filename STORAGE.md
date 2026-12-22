@@ -50,8 +50,8 @@ Planned endpoint: POST /api/zoho/publish-summary
 Planned body: {"recordId":"<Zoho record ID>"}
 Planned authentication header: X-Publish-Secret
 
-The webhook endpoint and campaign delivery do not exist yet. Keep the Zoho workflow inactive until the backend is implemented, the extra demo OAuth scopes are granted, and a shared server secret is configured.
+The authenticated webhook endpoint and durable Workflow are implemented (see PUBLISHING.md); campaign delivery is not implemented. Keep the Zoho workflow inactive until the backend is implemented, the extra demo OAuth scopes are granted, and a shared server secret is configured.
 
-The next backend must read the CRM record and PDF using server-side OAuth, validate the PDF, upload it using src/lib/event-pdf-storage.ts and upsert metadata by unique zoho_record_id. Keep a stable slug when titles change. Store both the Blob url and downloadUrl. Use the supplied generic event artwork when no event image exists. Write Published and Website URL back to Zoho only after successful publication.
+The publishing backend reads the CRM record and PDF using server-side OAuth, validate the PDF, upload it using src/lib/event-pdf-storage.ts and upsert metadata by unique zoho_record_id. Keep a stable slug when titles change. Store both the Blob url and downloadUrl. Use the supplied generic event artwork when no event image exists. Write Published and Website URL back to Zoho only after successful publication.
 
 Saving Processing/Published/Failed must not retrigger Ready to Publish. Campaign idempotency, retries, unsubscribe support and delivery records are a separate next step. Do not infer email delivery from a published database row.
