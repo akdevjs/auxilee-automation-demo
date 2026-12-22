@@ -19,6 +19,7 @@ const schema = z.object({
   requestId: z.string().uuid(),
   website: z.string().max(200).optional(),
 });
+const inFlight = new Map<string, Promise<Response>>();
 const attempts = new Map<string, { time: number }[]>();
 const windowMs = 10 * 60 * 1000;
 const json = (body: object, status = 200) =>
@@ -60,10 +61,21 @@ export async function POST(request: Request) {
   attempts.set(ip, [...recent, attempt]);
   const stage = "crm";
   try {
-    const subscription = await syncNewsletterSubscriber(result.data);
-    if (subscription?.alreadySubscribed) return json({ ok: true, alreadySubscribed: true });
-    await completeNewsletterSubscription(subscription);
-    return json({ ok: true });
+    const email = result.data.email;
+    const current = inFlight.get(email);
+    if (current) return (await current).clone();
+    const saving = (async () => {
+      const subscription = await syncNewsletterSubscriber(result.data);
+      if (subscription?.alreadySubscribed) return json({ ok: true, alreadySubscribed: true });
+      await completeNewsletterSubscription(subscription);
+      return json({ ok: true });
+    })();
+    inFlight.set(email, saving);
+    try {
+      return (await saving).clone();
+    } finally {
+      inFlight.delete(email);
+    }
   } catch (cause) {
     const remaining = (attempts.get(ip) ?? []).filter((entry) => entry !== attempt);
     if (remaining.length) attempts.set(ip, remaining);

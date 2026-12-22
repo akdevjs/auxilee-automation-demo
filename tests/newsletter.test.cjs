@@ -44,7 +44,8 @@ function setup(configured = true) {
             pick_list_values: [{ actual_value: "Subscribed" }, { actual_value: "Unsubscribed" }],
           })),
         });
-      if (url.includes("/search?")) return Response.json({ data: records });
+      if (url.includes("/search?")) return Response.json({ data: [] });
+      if (url.endsWith("/Leads/demo-lead") && !init.method) return Response.json({ data: records });
       const data = JSON.parse(init.body);
       if (url.includes("add_tags")) {
         records[0].Tag = data.tags;
@@ -124,4 +125,12 @@ test("unconfigured demo reports failure without claiming a successful subscripti
   assert.equal(r.status, 503);
   assert.equal((await r.json()).code, "CRM_NOT_CONFIGURED");
   assert.equal(calls.length, 0);
+});
+
+test("simultaneous duplicate submissions share one CRM registration", async () => {
+  const { api, records, calls } = setup();
+  const results = await Promise.all([api.POST(request()), api.POST(request())]);
+  assert.ok(results.every((r) => r.status === 200));
+  assert.equal(records.length, 1);
+  assert.equal(calls.filter((url) => url.includes("add_tags")).length, 1);
 });

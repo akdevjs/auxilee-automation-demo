@@ -15,3 +15,9 @@ Zoho demo account and OAuth credentials only. No Resend/email API, Blob token or
 
 ## Needed for the later publishing automation
 A demo Vercel Blob store, a demo Postgres database (e.g. Neon), a CRM Event Summaries module with a PDF, title, description and publish status, appropriate record/file-read and status-update scopes, and a shared webhook credential. Configure those only when that phase is built; a redeploy per content publication will not be required.
+
+## Connection verified
+
+OAuth exchange is complete in the ignored local environment. The local production server has been restarted with the demo credentials. A real registration saved the supplied name, email, status, both timestamps, consent, source and Newsletter Subscriber tag. Browser testing confirmed the already-subscribed card for the existing test email. No emails were sent.
+
+Zoho email-search indexing can lag after a new record. The demo reuses recently saved IDs and coalesces simultaneous requests in the running server. Before deploying multiple instances, enable unique Email values in CRM after resolving existing duplicates; instance memory is not a distributed uniqueness guarantee.

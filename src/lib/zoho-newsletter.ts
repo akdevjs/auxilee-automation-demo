@@ -6,6 +6,9 @@ type RecordData = Record<string, unknown>;
 type Module = "Leads" | "Contacts";
 type NewsletterSubscription = { module: Module; id: string; alreadySubscribed: boolean };
 const tag = "Newsletter Subscriber";
+// Zoho search indexing can lag after an insert. Read newly saved records by ID
+// during that window so an immediate retry cannot create another Lead.
+const recentRecords = new Map<string, { id: string; until: number }>();
 let validatedConfig: { key: string; until: number } | undefined;
 
 export class NewsletterCRMError extends Error {
@@ -134,6 +137,15 @@ async function findByEmail(
   settings: ReturnType<typeof config>,
   email: string,
 ): Promise<RecordData | undefined> {
+  const cacheKey = `${settings.module}:${email}`;
+  const recent = recentRecords.get(cacheKey);
+  if (recent && recent.until > Date.now()) {
+    const saved = await api(`${settings.module}/${encodeURIComponent(recent.id)}`);
+    const record = Array.isArray(saved.data) ? saved.data[0] : undefined;
+    if (object(record) && typeof record.Email === "string" && record.Email.toLowerCase() === email)
+      return record;
+  }
+  recentRecords.delete(cacheKey);
   const body = await api(`${settings.module}/search?${new URLSearchParams({ email })}`);
   if (!Array.isArray(body.data)) throw new Error("Invalid newsletter CRM search response");
   const matches = body.data.filter(
@@ -244,6 +256,8 @@ export async function syncNewsletterSubscriber(
       );
     } else id = success(created);
   }
+  if (recentRecords.size >= 1000) recentRecords.delete(recentRecords.keys().next().value!);
+  recentRecords.set(`${settings.module}:${email}`, { id, until: Date.now() + 10 * 60 * 1000 });
   return { module: settings.module, id, alreadySubscribed: false };
 }
 
