@@ -102,7 +102,7 @@ export function parseSummary(recordId: string, record: Record<string, unknown>):
   }
   const file = files[0] as Record<string, unknown>;
   const attachmentId = String(file.attachment_Id || file.id || "");
-  const filename = String(file.file_Name || file.File_Name || file.name || "");
+  const filename = String(file.File_Name__s || file.file_Name || file.File_Name || file.name || "");
   if (!/^\d{10,25}$/.test(attachmentId) || !/\.pdf$/i.test(filename)) {
     throw new PublicationError("PDF Document must contain a PDF file.");
   }

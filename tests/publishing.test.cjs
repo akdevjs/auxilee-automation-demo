@@ -31,7 +31,7 @@ async function setup(org = "952439464") {
   const record = {
     id, Name: "New industry briefing", Description: "Key event notes", Event_Date: "2026-12-01",
     Location: "California", Category: "Industry Events", Publication_Status: "Ready to Publish",
-    PDF_Document: [{ attachment_Id: attachment, file_Name: "briefing.pdf" }],
+    PDF_Document: [{ id: attachment, File_Name__s: "briefing.pdf", Size__s: 1024 }],
   };
   const sql = async (strings, ...values) => {
     const query = strings.join("?");
